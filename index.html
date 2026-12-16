@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Yashasvi — Birthday Special</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Caveat:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- STAGE 1: NETFLIX-STYLE "Y" INTRO SPLASH + LOADING SIGN -->
+  <section id="intro-splash" class="splash-screen" aria-label="Opening intro">
+    <div class="splash-glow" aria-hidden="true"></div>
+    <div class="splash-center">
+      <div class="y-logo-stage" aria-hidden="true">
+        <svg class="y-ribbon-svg" viewBox="0 0 180 220" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="yLeftGrad" x1="20" y1="15" x2="105" y2="135" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#B20710" />
+              <stop offset="55%" stop-color="#E50914" />
+              <stop offset="100%" stop-color="#8C050C" />
+            </linearGradient>
+            <linearGradient id="yRightGrad" x1="160" y1="15" x2="80" y2="135" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#FF2E38" />
+              <stop offset="45%" stop-color="#E50914" />
+              <stop offset="100%" stop-color="#9A060E" />
+            </linearGradient>
+            <linearGradient id="yStemGrad" x1="72" y1="95" x2="108" y2="210" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#B20710" />
+              <stop offset="40%" stop-color="#E50914" />
+              <stop offset="100%" stop-color="#FF1E2B" />
+            </linearGradient>
+            <filter id="yGlow" x="-20%" y="-20%" width="140%" height="140%">
+              <feDropShadow dx="0" dy="8" stdDeviation="14" flood-color="#E50914" flood-opacity="0.45" />
+            </filter>
+          </defs>
+          <!-- Center stem -->
+          <path
+            class="y-stroke y-stem"
+            d="M72 104 L108 104 L108 206 C96 203 84 203 72 206 Z"
+            fill="url(#yStemGrad)"
+            filter="url(#yGlow)"
+          />
+          <!-- Left diagonal ribbon -->
+          <path
+            class="y-stroke y-left"
+            d="M18 16 L58 16 L108 112 L72 118 Z"
+            fill="url(#yLeftGrad)"
+          />
+          <!-- Right diagonal ribbon overlapping with Netflix-like shadow fold -->
+          <path
+            class="y-stroke y-right"
+            d="M122 16 L162 16 L108 122 L72 116 Z"
+            fill="url(#yRightGrad)"
+          />
+        </svg>
+        <div class="y-light-sweep"></div>
+      </div>
+
+      <div class="splash-brand-text">YASHASVI</div>
+
+      <!-- Loading Sign -->
+      <div class="loading-indicator" role="status" aria-live="polite">
+        <div class="netflix-spinner" aria-hidden="true"></div>
+        <span class="loading-label">Loading Birthday Special...</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- STAGE 2: "WHO'S WATCHING?" SINGLE PROFILE GATE -->
+  <section id="profile-gate" class="profile-gate hidden" aria-label="Profile selection">
+    <header class="gate-header">
+      <div class="brand-lockup">
+        <span class="brand-y-badge">Y</span>
+        <span class="brand-wordmark">YASHASVI</span>
+      </div>
+    </header>
+
+    <main class="gate-content">
+      <h1 class="gate-title">Who's watching?</h1>
+
+      <div class="profiles-grid">
+        <button id="profile-yashasvi" class="profile-card" type="button" aria-label="Enter as Yashasvi">
+          <div class="profile-avatar">
+            <!-- Classic Netflix-inspired smile avatar with subtle birthday crown -->
+            <svg class="avatar-svg" viewBox="0 0 160 160" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="avatarBg" x1="0" y1="0" x2="160" y2="160" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#E50914" />
+                  <stop offset="100%" stop-color="#7A040A" />
+                </linearGradient>
+              </defs>
+              <rect width="160" height="160" rx="10" fill="url(#avatarBg)" />
+              <circle cx="52" cy="64" r="10" fill="#FFFFFF" />
+              <circle cx="108" cy="64" r="10" fill="#FFFFFF" />
+              <path
+                d="M44 96 C58 118, 102 118, 116 96"
+                stroke="#FFFFFF"
+                stroke-width="10"
+                stroke-linecap="round"
+                fill="none"
+              />
+              <!-- Subtle birthday sparkle / crown accent -->
+              <path
+                d="M118 26 L124 38 L136 30 L132 45 L114 45 L110 30 Z"
+                fill="#FFD166"
+                opacity="0.95"
+              />
+            </svg>
+            <div class="avatar-ring"></div>
+          </div>
+          <span class="profile-name" id="profile-name-text">Yashasvi</span>
+        </button>
+      </div>
+
+      <p class="gate-hint">Tap profile to start the birthday feature</p>
+    </main>
+  </section>
+
+  <!-- STAGE 3: MAIN NETFLIX-INSPIRED BIRTHDAY EXPERIENCE -->
+  <div id="main-app" class="main-app hidden">
+    <!-- Top Navigation Bar -->
+    <nav id="navbar" class="navbar">
+      <div class="nav-left">
+        <a href="#hero" class="nav-brand" aria-label="Home">
+          <span class="brand-y-badge">Y</span>
+          <span class="brand-wordmark">YASHASVI</span>
+        </a>
+        <ul class="nav-links">
+          <li><a href="#hero" class="nav-link active">Home</a></li>
+          <li><a href="#memories" class="nav-link">Memories</a></li>
+          <li><a href="#moments" class="nav-link">Moments</a></li>
+          <li><a href="#message" class="nav-link">Message</a></li>
+        </ul>
+      </div>
+
+      <div class="nav-right">
+        <button id="replay-intro-btn" class="nav-ghost-btn" type="button" title="Replay opening Y intro">
+          Replay Intro
+        </button>
+        <button id="switch-profile-btn" class="nav-profile-pill" type="button" title="Profile">
+          <span class="mini-avatar">Y</span>
+          <span class="mini-name">Yashasvi</span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Hero Featured Video Section (Plays immediately on clicking profile) -->
+    <section id="hero" class="hero-section">
+      <div class="hero-backdrop-glow" aria-hidden="true"></div>
+
+      <div class="hero-cinema-layout">
+        <!-- Left Info Panel -->
+        <div class="hero-info">
+          <div class="hero-original-tag">
+            <span class="tag-y">Y</span>
+            <span id="hero-series-label">BIRTHDAY ORIGINAL</span>
+          </div>
+
+          <h1 id="hero-title" class="hero-title">Happy Birthday, Yashasvi</h1>
+
+          <div id="hero-meta" class="hero-meta">
+            <span class="meta-match">100% Match</span>
+            <span class="meta-year">2026</span>
+            <span class="meta-badge">HD</span>
+            <span class="meta-genre">Birthday Special</span>
+          </div>
+
+          <p id="hero-description" class="hero-description">
+            Starring Yashasvi — a handpicked reel of favorite memories, candid moments, and a letter saved just for today.
+          </p>
+
+          <div class="hero-actions">
+            <button id="hero-play-btn" class="btn-netflix-primary" type="button">
+              <span id="hero-play-icon">❚❚</span>
+              <span id="hero-play-label">Pause</span>
+            </button>
+            <button id="hero-mute-btn" class="btn-netflix-secondary" type="button">
+              <span id="hero-mute-icon">🔊</span>
+              <span id="hero-mute-label">Sound On</span>
+            </button>
+            <a href="#memories" class="btn-netflix-outline">
+              <span>↓ Memories</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Right / Center Portrait Cinema Frame for the Intro Video -->
+        <div class="hero-player-wrap">
+          <div class="hero-video-frame">
+            <video
+              id="hero-video"
+              class="hero-video"
+              playsinline
+              loop
+              preload="auto"
+            >
+              <source src="assets/videos/intro.mp4" type="video/mp4" />
+            </video>
+            <div class="video-frame-vignette" aria-hidden="true"></div>
+            <div class="video-progress-track" aria-hidden="true">
+              <div id="hero-progress-bar" class="video-progress-fill"></div>
+            </div>
+            <button id="hero-fullscreen-btn" class="video-expand-btn" type="button" title="Watch in Cinema Modal" aria-label="Expand video">
+              ⛶
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-bottom-fade" aria-hidden="true"></div>
+    </section>
+
+    <!-- Main Browse Rows -->
+    <main class="browse-content">
+      <!-- MEMORIES (Videos) -->
+      <section id="memories" class="row-section">
+        <div class="row-header">
+          <div>
+            <h2 class="row-title">Memories</h2>
+            <p class="row-subtitle">Videos &amp; reels — click any title to watch</p>
+          </div>
+          <div class="row-arrows">
+            <button class="row-arrow-btn" data-scroll-target="memories-row" data-dir="-1" type="button" aria-label="Scroll memories left">‹</button>
+            <button class="row-arrow-btn" data-scroll-target="memories-row" data-dir="1" type="button" aria-label="Scroll memories right">›</button>
+          </div>
+        </div>
+        <div id="memories-row" class="cards-row memories-row"></div>
+      </section>
+
+      <!-- MOMENTS (Photos) -->
+      <section id="moments" class="row-section">
+        <div class="row-header">
+          <div>
+            <h2 class="row-title">Moments</h2>
+            <p class="row-subtitle">Captured photos — click any poster to view</p>
+          </div>
+          <div class="row-arrows">
+            <button class="row-arrow-btn" data-scroll-target="moments-row" data-dir="-1" type="button" aria-label="Scroll moments left">‹</button>
+            <button class="row-arrow-btn" data-scroll-target="moments-row" data-dir="1" type="button" aria-label="Scroll moments right">›</button>
+          </div>
+        </div>
+        <div id="moments-row" class="cards-row moments-row"></div>
+      </section>
+
+      <!-- FINAL BIRTHDAY MESSAGE (INTERACTIVE FLIPPING NOTEBOOK) -->
+      <section id="message" class="message-section">
+        <div class="notebook-section-header">
+          <span id="letter-eyebrow" class="message-eyebrow">AFTER CREDITS • NOTEBOOK</span>
+          <h2 id="letter-heading" class="message-heading">A Note For You, Yashasvi</h2>
+          <p id="letter-subtitle" class="notebook-subtitle">Click the page to flip and read the next part</p>
+        </div>
+
+        <div class="notebook-stage">
+          <div id="notebook-book" class="notebook-book" aria-label="Birthday message notebook">
+            <!-- Left inside cover / flipped pages tray -->
+            <div id="notebook-left-cover" class="notebook-left-cover" title="Click to flip back">
+              <div class="left-cover-inner">
+                <span class="cover-y-emblem">Y</span>
+                <p class="cover-dedication">For Yashasvi</p>
+                <span id="letter-date" class="cover-date">December 2026</span>
+                <span class="cover-prev-hint">‹ Click here to go back</span>
+              </div>
+            </div>
+
+            <!-- Spine binding -->
+            <div class="notebook-spine" aria-hidden="true">
+              <span></span><span></span><span></span><span></span><span></span><span></span>
+            </div>
+
+            <!-- 3D Flippable Pages Stack -->
+            <div id="notebook-pages" class="notebook-pages"></div>
+          </div>
+
+          <div class="notebook-controls">
+            <button id="notebook-prev-btn" class="btn-netflix-secondary notebook-ctrl-btn" type="button">
+              ‹ Previous Page
+            </button>
+            <span id="notebook-page-status" class="notebook-page-status">Page 1 of 4</span>
+            <button id="notebook-next-btn" class="btn-netflix-primary notebook-ctrl-btn" type="button">
+              Flip Page ›
+            </button>
+          </div>
+
+          <div class="message-actions">
+            <a href="#hero" class="btn-netflix-outline">↑ Back to Top</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-brand">
+        <span class="brand-y-badge small">Y</span>
+        <span>Yashasvi's Birthday Special</span>
+      </div>
+      <p class="footer-note">Made with ♥ • Frontend Edition</p>
+    </footer>
+  </div>
+
+  <!-- VIDEO LIGHTBOX MODAL (For Memories) -->
+  <div id="video-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="modal-video-title">
+    <div class="modal-card video-modal-card">
+      <button id="close-video-modal" class="modal-close-btn" type="button" aria-label="Close video player">✕</button>
+      <button id="prev-video-btn" class="lightbox-nav prev" type="button" aria-label="Previous memory">‹</button>
+      <button id="next-video-btn" class="lightbox-nav next" type="button" aria-label="Next memory">›</button>
+      <div id="modal-video-stage" class="modal-video-stage">
+        <video id="modal-video-player" class="modal-video-player" controls playsinline></video>
+        <div id="modal-video-placeholder" class="modal-placeholder hidden">
+          <span class="placeholder-y">Y</span>
+          <h3>Memory Slot Ready</h3>
+          <p>Drop your <code>.mp4</code> file into <code>assets/videos/</code> and add its path in <code>data/content.js</code>.</p>
+        </div>
+      </div>
+      <div class="modal-details">
+        <div class="modal-badges">
+          <span id="modal-video-tag" class="modal-tag">MEMORY</span>
+          <span id="modal-video-duration" class="modal-duration"></span>
+        </div>
+        <h3 id="modal-video-title" class="modal-title"></h3>
+        <p id="modal-video-desc" class="modal-desc"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- PHOTO LIGHTBOX MODAL (For Moments) -->
+  <div id="photo-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="modal-photo-title">
+    <div class="modal-card photo-modal-card">
+      <button id="close-photo-modal" class="modal-close-btn" type="button" aria-label="Close photo viewer">✕</button>
+      <button id="prev-photo-btn" class="lightbox-nav prev" type="button" aria-label="Previous moment">‹</button>
+      <button id="next-photo-btn" class="lightbox-nav next" type="button" aria-label="Next moment">›</button>
+
+      <div class="modal-photo-stage">
+        <img id="modal-photo-img" class="modal-photo-img hidden" alt="" />
+        <div id="modal-photo-placeholder" class="modal-placeholder hidden">
+          <span class="placeholder-y">Y</span>
+          <h3 id="modal-placeholder-title">Moment Frame Ready</h3>
+          <p>Add your photo to <code>assets/photos/</code> and link it in <code>data/content.js</code>.</p>
+        </div>
+      </div>
+
+      <div class="modal-details">
+        <div class="modal-badges">
+          <span id="modal-photo-tag" class="modal-tag">MOMENT</span>
+          <span id="modal-photo-date" class="modal-duration"></span>
+        </div>
+        <h3 id="modal-photo-title" class="modal-title"></h3>
+        <p id="modal-photo-caption" class="modal-desc"></p>
+      </div>
+    </div>
+  </div>
+
+  <script src="data/content.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
